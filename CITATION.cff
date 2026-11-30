@@ -6,6 +6,7 @@ authors:
   - family-names: "Mitrotta"
     given-names: "Francesco Mario Antonio"
     affiliation: "University of Bristol"
+    orcid: "https://orcid.org/0000-0001-8753-0749"
 repository-code: "https://github.com/fmamitrotta/edu-notebooks"
 license: BSD-3-Clause
 keywords:
@@ -14,13 +15,3 @@ keywords:
   - Jupyter
   - engineering education
   - self-learning
-references:
-  - type: book
-    title: "Teaching and Learning with Jupyter"
-    authors:
-      - family-names: "Barba"
-        given-names: "Lorena A."
-      - name: "Barker, Blank, Brown, Downey, George, Heagy, Mandli, Moore, Lippert, Niemeyer, Watkins, West, Wickes, Willing and Zingale"
-    year: 2019
-    url: "https://jupyter4edu.github.io/jupyter-edu-book/"
-    notes: "Licensed CC-BY 4.0. The method of this skill is based on it."

@@ -184,7 +184,6 @@ This skill would not exist without the work of others. It summarises and adapts 
   Wickes, E., Willing, C., & Zingale, M. (2019). *Teaching and Learning with Jupyter*.
   https://jupyter4edu.github.io/jupyter-edu-book/ (CC-BY 4.0). The principles and patterns in
   `guide/design-principles.md` and `guide/patterns.md` are drawn from it, with section references.
-  The book's PDF is not included; keep your own copy in your project's `references/pdfs/`.
 - Barba, L. A., & Forsyth, G. F. (2018). *CFD Python: the 12 steps to Navier-Stokes equations*.
   Journal of Open Source Education. https://doi.org/10.21105/jose.00021
   ([repository](https://github.com/barbagroup/CFDPython)).
