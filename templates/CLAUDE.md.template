@@ -1,0 +1,110 @@
+# <Series title>
+
+<!-- Loads in every session, so keep it under ~120 lines: facts and decisions about THIS
+     series. The general method lives in the edu-notebooks skill. Replace every <...>;
+     delete these comments. -->
+
+## What this repository is
+A series of Jupyter notebooks that teach <topic> to <audience>, from <starting point> to
+<payoff, e.g. "a validated surrogate model of a structural response, with quantified uncertainty">.
+It is also my documented learning of <topic>, so the next person can follow it faster.
+
+For all notebook work use the `edu-notebooks` skill: `/edu-notebooks new | improve | assess`.
+
+**Notebook type: <teaching material | learning record>.**
+<!-- teaching material: formal course notebooks, with "Try it yourself" exercises.
+     learning record: documents my own learning for those who come after, no exercises. -->
+
+## Project structure
+```
+notebooks/                 the series, NN_kebab_name.ipynb, in reading order
+<package>/                 code shared by two or more notebooks (imported, with docstrings)
+results/                   saved analysis results (.npz + .json sidecar), run-or-load
+data/                      input data
+references/
+  pdfs/                    private library (not committed); _references.md lists every item
+  notes/                   atomic notes wiki: _index.md (map), _template.md, _notation.md
+reviews/                   assessment reports
+<_tool_notes.md>           living quirk file(s) for a tool, see below
+requirements.txt
+```
+<!-- Add or remove lines to match the repository. -->
+
+## Series map
+| # | Notebook | Learning goal | Status |
+|---|---|---|---|
+| 01 | `01_<name>.ipynb` | <one sentence> | done |
+| 02 | `02_<name>.ipynb` | <one sentence> | draft |
+| 03 | — | <planned> | planned |
+
+## Reader
+A standard undergraduate engineering degree is assumed. Beyond that, the reader knows only
+what earlier notebooks introduced. `kb.py known <notebook>` lists it from the notes.
+<!-- Optional one-line refinement, e.g. "Also assumed: Python with NumPy and Matplotlib." -->
+
+## Knowledge base (applies to every task, including explanations in chat)
+Before developing or explaining any topic:
+1. Check `references/notes/` first (`_index.md`, then search the notes).
+2. If the note is missing or thin, read the relevant section(s) of the PDFs in
+   `references/pdfs/`, then create or update an atomic note from `_template.md`, citing
+   PDF file name + chapter/section/printed page and the notebook(s) it supports. Update
+   `_index.md` (by theme, one-line hook) and `_notation.md`.
+3. If a needed source is not in `references/pdfs/_references.md` (e.g. found by web search),
+   stop and ask me to add it.
+4. Notes are living: enrich or correct them whenever a PDF yields more.
+5. Paraphrase and cite; never paste long passages or copy figures.
+6. In notebooks, cite inline in APA 7th style ("Author et al. (Year)" / "(Author et al., Year)"),
+   hyperlinked to the DOI or web page; never to local PDFs; no References section.
+
+Note conventions: one concept per note (may draw on several PDFs); `kebab-case.md`;
+`[[wikilinks]]` between related notes (links to future notes are fine); same notation as the
+notebooks; a Sources section at the end. Full protocol: the skill's `knowledge-base.md`.
+
+## Living quirk files
+<!-- One entry per file; delete the section if there are none. Example: -->
+- `_<tool>_notes.md` (e.g. `_solver_wrapper_notes.md`): quirks met getting this repository's
+  code running with <tool>. Two categories: (a) problems in a *third-party layer* (a wrapper,
+  type stubs, a plotting backend) that the underlying tool does not share; (b) genuine
+  behaviour of the tool as installed for this repository (<version, install, environment>).
+
+Read the relevant file before writing or debugging code that uses the tool. Add an entry, in
+the right category, whenever a new quirk is found.
+
+## Scope
+- Series goal: <...>
+- Out of scope (grows as notebooks are written; one sentence + reference at most if
+  unavoidable):
+  - <e.g. derivation of the constitutive model>
+  - <added by notebook NN: ...>
+
+## Notation and units
+- `references/notes/_notation.md` is the authoritative symbol table for notebooks and notes.
+- Conventions: <coordinate system; sign conventions (e.g. tension positive);
+  non-dimensionalisation>
+- Units: SI <exceptions, e.g. "angles in degrees in inputs and plots, radians in code">.
+
+## Code
+- Python <3.x>; `import numpy as np`, `import matplotlib.pyplot as plt`, <others>.
+- Use NumPy, SciPy and the dependencies in `requirements.txt` before writing your own code;
+  no new dependency without asking. YAGNI: no unused options, classes or generality.
+- Random seeds fixed: `rng = np.random.default_rng(<seed>)`.
+- Plots: <style decisions, e.g. figsize (8, 4); units in axis labels>.
+
+## External solver
+<!-- Delete if the series uses none. -->
+- <Solver and version>, available on <machine(s)>; licence: <how it is obtained and limited>.
+- Launch: <command or package function, e.g. `<package>.solver.run_case(params)`>.
+- Analyses are **run-or-load** (`<package>.cache.run_or_load`): run if results are missing,
+  load from `results/` if present. Never commit the solver's large native output files; keep them in <scratch folder>.
+- Ask me before executing a notebook that would launch solver jobs.
+
+## Commands
+- Install: `pip install -r requirements.txt`
+- Run a notebook: `jupyter nbconvert --to notebook --execute --inplace notebooks/<nb>.ipynb`
+- Audit: `python ~/.claude/skills/edu-notebooks/scripts/audit_notebook.py notebooks/`
+- Notes health: `python ~/.claude/skills/edu-notebooks/scripts/kb.py lint`
+- Save notebooks with outputs.
+
+## Style
+- <British | American> English; friendly "we".
+- Licence line in the first cell: "Text under CC-BY 4.0, code under BSD-3-Clause. (c) <year> <author>."

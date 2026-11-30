@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Never commit copyrighted reference PDFs (the book, papers)
+*.pdf
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

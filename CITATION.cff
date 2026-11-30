@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this skill, please cite it as below."
+title: "edu-notebooks: a Claude Code skill for engineering-education Jupyter notebook series"
+type: software
+authors:
+  - family-names: "Mitrotta"
+    given-names: "Francesco Mario Antonio"
+    affiliation: "University of Bristol"
+repository-code: "https://github.com/fmamitrotta/edu-notebooks"
+license: BSD-3-Clause
+keywords:
+  - Claude Code
+  - agent skill
+  - Jupyter
+  - engineering education
+  - self-learning
+references:
+  - type: book
+    title: "Teaching and Learning with Jupyter"
+    authors:
+      - family-names: "Barba"
+        given-names: "Lorena A."
+      - name: "Barker, Blank, Brown, Downey, George, Heagy, Mandli, Moore, Lippert, Niemeyer, Watkins, West, Wickes, Willing and Zingale"
+    year: 2019
+    url: "https://jupyter4edu.github.io/jupyter-edu-book/"
+    notes: "Licensed CC-BY 4.0. The method of this skill is based on it."

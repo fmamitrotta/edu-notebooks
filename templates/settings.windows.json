@@ -1,0 +1,25 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/skills/edu-notebooks/scripts/nb_hooks.py session-start"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ~/.claude/skills/edu-notebooks/scripts/nb_hooks.py stop"
+          }
+        ]
+      }
+    ]
+  }
+}
