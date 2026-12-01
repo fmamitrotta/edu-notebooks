@@ -4,7 +4,8 @@ Every notebook series has a private reference library and a wiki of atomic notes
 from it. This follows Karpathy's "LLM Wiki" pattern
 (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f):
 
-- **Raw sources** are immutable: `references/pdfs/`, listed in `_references.md`.
+- **Raw sources** are immutable: PDFs in `references/pdfs/`, and web pages. All are listed in
+  `references/_references.md`.
 - **The wiki** is maintained by Claude: `references/notes/`, flat atomic notes linked with
   `[[wikilinks]]`, plus a map of content in `_index.md`.
 - **The schema** is the project `CLAUDE.md`: it says where things live and points here.
@@ -15,8 +16,8 @@ back to an exact page of a source the author owns.
 
 ```
 references/
+├── _references.md          one line per item: file name (PDFs only), full reference, DOI or URL, short description
 ├── pdfs/
-│   ├── _references.md      one line per item: file name, full reference, DOI or URL, short description
 │   └── *.pdf
 └── notes/
     ├── _index.md           map of content: notes grouped by theme, one-line hook each
@@ -40,7 +41,7 @@ This applies to writing notebooks and also to explaining a topic in conversation
 
    A note that covers the topic fully is used as it is.
 3. **If the note is absent or thin, go to the PDFs.**
-   - Find candidate items in `references/pdfs/_references.md`.
+   - Find candidate items in `references/_references.md`.
    - Locate the section: `kb.py toc <file>` (outline with printed page numbers) and
      `kb.py find "<term>" --pdf <file> --fulltext` (page-level hits).
    - Read only the relevant pages with the Read tool (`pages: "45-52"`, at most 20 pages
@@ -85,7 +86,8 @@ notes it touches and enrich them, even if the current task only needed one of th
 - **End with a Sources section:**
   - each source as file name plus exact location, e.g.
     `` `Rao2017_MechanicalVibrations.pdf` — Ch. 2, §2.2, pp. 45–47 ``. Use the
-    **printed** page numbers (`kb.py toc` shows them next to the PDF page index);
+    **printed** page numbers (`kb.py toc` shows them next to the PDF page index).
+    A web page has no file: give its URL and the section or heading;
   - the notebook(s) the note supports, e.g.
     `Notebooks: introduced in 03_damage_onset; used in 05_uq_setup, 07_sobol`.
     The words "introduced in" mark the notebook that teaches the concept. Without them,
@@ -140,6 +142,7 @@ in a note, and the notebook can point to the published source instead.
 - missing Sources sections;
 - citations without an exact location;
 - cited PDFs that are missing from `pdfs/` or not listed in `_references.md`;
+- a `_references.md` still in `pdfs/` (it now lives in `references/`);
 - PDFs not listed in `_references.md`;
 - notebooks named in Sources that do not exist;
 - isolated notes (nothing links to them);

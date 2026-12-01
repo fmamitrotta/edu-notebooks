@@ -25,4 +25,5 @@ aliases: []
 
 ## Sources
 - `<File>.pdf` — Ch. <n>, §<n.n>, pp. <a>–<b> (printed page numbers): <what this source contributes>
+- <URL> — <section or heading> (for a web page, which has no file)
 - Notebooks: introduced in <NN_name>; used in <NN_name>, <NN_name>

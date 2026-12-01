@@ -4,7 +4,7 @@ kb.py -- read-only helper for a notebook series' reference library and notes wik
 
 Expected layout (override with --root / --notes / --pdfs):
 
-    <root>/references/pdfs/_references.md   list of library items, one line each
+    <root>/references/_references.md        list of library items (PDFs, web pages), one line each
     <root>/references/pdfs/*.pdf            the books and papers
     <root>/references/notes/_index.md       map of content (grouped by theme)
     <root>/references/notes/_template.md    note template
@@ -73,6 +73,11 @@ def notebooks(root: Path) -> dict[str, Path]:
             if f.endswith(".ipynb"):
                 out.setdefault(Path(f).stem, Path(dirpath) / f)
     return dict(sorted(out.items()))
+
+
+def refs_file(pdfs_dir: Path) -> Path:
+    """The library list, next to pdfs/ (it also lists web pages, which have no file)."""
+    return pdfs_dir.parent / "_references.md"
 
 
 def pdf_names(text: str) -> list[str]:
@@ -270,7 +275,7 @@ def cmd_find(a, root, notes_dir, pdfs_dir):
     if not hits:
         print("  none: no note covers this yet")
 
-    ref = pdfs_dir / "_references.md"
+    ref = refs_file(pdfs_dir)
     print("== _references.md entries")
     found = False
     if ref.exists():
@@ -375,10 +380,12 @@ def cmd_lint(a, root, notes_dir, pdfs_dir):
     for special in ("_index.md", "_template.md"):
         if not (notes_dir / special).exists():
             add(ERROR, special, f"missing {notes_dir / special}")
-    ref_file = pdfs_dir / "_references.md"
+    ref_file = refs_file(pdfs_dir)
     listed = set()
     if ref_file.exists():
         listed = {x.lower() for x in pdf_names(ref_file.read_text(encoding="utf-8", errors="replace"))}
+    elif (pdfs_dir / "_references.md").exists():
+        add(ERROR, "_references.md", f"found in {pdfs_dir.name}/: move it to {ref_file}")
     else:
         add(ERROR, "_references.md", f"missing {ref_file}")
     on_disk = {p.name.lower(): p.name for p in pdfs_dir.glob("*.pdf")}
@@ -407,8 +414,8 @@ def cmd_lint(a, root, notes_dir, pdfs_dir):
         if not n.sources.strip():
             add(ERROR, f, "no Sources section at the end")
             continue
-        if not n.pdfs:
-            add(WARNING, f, "Sources cite no PDF from the library")
+        if not n.pdfs and "http" not in n.sources:
+            add(WARNING, f, "Sources cite no PDF or web page from the library")
         for line in n.sources.splitlines():
             for p in pdf_names(line):
                 if p.lower() not in on_disk:

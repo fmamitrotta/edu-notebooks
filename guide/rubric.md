@@ -117,7 +117,7 @@ python <skill>/scripts/audit_notebook.py <notebooks folder>
 python <skill>/scripts/kb.py lint
 ```
 
-Then check across notebooks (read the notebooks' headings, Prerequisites, and new-item
+Then check across notebooks (read the notebooks' introductions, headings, and new-item
 explanations, not every cell):
 
 | Check | What goes wrong |

@@ -15,9 +15,12 @@ you need to calibrate tone:
 
 ## What to copy
 
-**Opening.** Licence line; title; a welcoming paragraph that places the lesson in the
-series and says what the course assumes (basic programming, some PDEs and fluid
-mechanics); a pointer to "lesson zero" for anyone new to Python. AeroPython lesson 1 then
+**Opening.** Licence line; title; a welcoming paragraph, with no headings for goals or
+prerequisites, that places the lesson in the series, says what the course assumes (basic
+programming, some PDEs and fluid mechanics) and recalls earlier lessons with links; a pointer
+to "lesson zero" for anyone new to Python. AeroPython lesson 1 states its goal in one
+sentence: "In this notebook, you will learn two elementary potential-flow solutions ...".
+Our introduction copies this: hook, recall, one goal sentence. AeroPython lesson 1 then
 gives an *Overview* of the physical assumptions (steady, incompressible, inviscid,
 irrotational), each in plain words, before any maths.
 
@@ -67,7 +70,7 @@ Running `scripts/audit_notebook.py` on all 32 lessons:
 | R3 output with no markdown discussion after it | 31 | 22 |
 | R2 comment coverage below 75% | 137 cells; mean 23% | 126 cells; mean 32% |
 | R4 equation symbols never named in prose (here or in an earlier lesson) | 26 | 33 |
-| R8 no explicit learning goal / prerequisites / summary | most lessons | most lessons |
+| R8 no goal sentence / assumed knowledge / summary | most lessons | most lessons |
 
 Typical cases:
 - An imports cell followed directly by a `%matplotlib inline` cell; several solver
@@ -77,7 +80,7 @@ Typical cases:
 - $\nu$ appearing in the diffusion equation (Step 3) and Burgers' equation (Step 4)
   without ever being named as the viscosity;
   $A$, $\sigma$, $b$ in the panel-method linear system left undefined.
-- Learning goals implicit in the welcome paragraph rather than stated.
+- The goal is often implied by the welcome paragraph rather than stated in one sentence.
 
 These gaps are tolerable in a classroom, where a lecturer fills them. A self-paced reader
 has no lecturer, so our notebooks close them.

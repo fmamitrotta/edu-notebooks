@@ -55,7 +55,7 @@ Full protocol and note conventions: `guide/knowledge-base.md`.
    atomic note from `_template.md`, citing PDF file + chapter/section/printed page and the
    notebook(s) it supports. Update `_index.md` and `_notation.md`.
 3. If a needed source turns up only through web search and is not in
-   `references/pdfs/_references.md`: **stop and ask the user to add it**.
+   `references/_references.md`: **stop and ask the user to add it**.
 4. Notes are living: when a PDF yields more detail, a correction or a better explanation,
    enrich every note it touches.
 5. Paraphrase and cite. Never paste long passages; never copy figures.
@@ -192,16 +192,18 @@ edit them: list them for the user. Plan-mode turns are not affected.
 ## Notebook skeleton
 
 1. Licence line (if the project uses one), `# Title`.
-2. **Learning goal**: "By the end of this notebook you will be able to ..."
-3. **Prerequisites**: the earlier notebooks this one builds on (linked) and anything beyond
-   the undergraduate baseline.
-4. **Roadmap**: the 3–6 steps.
-5. One `##` section per step, made of triplets. Add a prediction prompt before key results.
-6. **Validation** against a known result.
-7. **Try it yourself**: 1–3 tasks of increasing depth (tweak, twiddle, frob). Only when
+2. **Introduction** (no headings, as in Barba's lessons), three short parts:
+   - a hook: the physical picture and why an engineer cares;
+   - a recall: the earlier notebooks this one builds on (linked, in a sentence), and anything
+     beyond the undergraduate baseline. For the first notebook, what is assumed;
+   - the goal, one sentence: "In this notebook, you will ...".
+3. **Roadmap**: the 3–6 steps.
+4. One `##` section per step, made of triplets. Add a prediction prompt before key results.
+5. **Validation** against a known result.
+6. **Try it yourself**: 1–3 tasks of increasing depth (tweak, twiddle, frob). Only when
    `CLAUDE.md` says the series is **teaching material**; leave it out of a **learning record**.
-8. **Summary**: 3–5 takeaways tied to the learning goal.
-9. **What's next**: a link to the next notebook. (Citations are inline and hyperlinked, so
+7. **Summary**: 3–5 takeaways tied to the learning goal.
+8. **What's next**: a link to the next notebook. (Citations are inline and hyperlinked, so
    there is no References section.)
 
 One learning goal per notebook (book §5.4.6). A second goal means a second notebook.

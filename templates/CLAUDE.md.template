@@ -22,7 +22,8 @@ notebooks/                 the series, NN_kebab_name.ipynb, in reading order
 results/                   saved analysis results (.npz + .json sidecar), run-or-load
 data/                      input data
 references/
-  pdfs/                    private library (not committed); _references.md lists every item
+  _references.md           every source: PDFs and web pages, with DOI or URL
+  pdfs/                    private PDF library (not committed)
   notes/                   atomic notes wiki: _index.md (map), _template.md, _notation.md
 reviews/                   assessment reports
 <_tool_notes.md>           living quirk file(s) for a tool, see below
@@ -49,7 +50,7 @@ Before developing or explaining any topic:
    `references/pdfs/`, then create or update an atomic note from `_template.md`, citing
    PDF file name + chapter/section/printed page and the notebook(s) it supports. Update
    `_index.md` (by theme, one-line hook) and `_notation.md`.
-3. If a needed source is not in `references/pdfs/_references.md` (e.g. found by web search),
+3. If a needed source is not in `references/_references.md` (e.g. found by web search),
    stop and ask me to add it.
 4. Notes are living: enrich or correct them whenever a PDF yields more.
 5. Paraphrase and cite; never paste long passages or copy figures.

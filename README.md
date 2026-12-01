@@ -39,7 +39,7 @@ edu-notebooks/
 │   ├── settings.json           hook registration for a project (macOS / Linux)
 │   ├── settings.windows.json   the same, for Windows
 │   ├── lesson_template.ipynb   notebook skeleton
-│   └── references/             starter pdfs/_references.md, notes/_index.md, _notation.md, _template.md
+│   └── references/             starter _references.md, notes/_index.md, _notation.md, _template.md
 └── examples/free_vibration.ipynb   passes every check
 ```
 
@@ -74,8 +74,8 @@ if you install elsewhere.
 1. **`CLAUDE.md`**: copy `templates/CLAUDE.md.template` to the repository root and fill it
    in (section 5 below). It also acts as the "schema" of the notes wiki.
 2. **`references/`**: copy `templates/references/` into the project (replace the starter
-   `_template.md` with your own note template if you have one). It holds `pdfs/` (the private
-   library) and `notes/` (the wiki). `notes/_notation.md` is a single symbol table shared by
+   `_template.md` with your own note template if you have one). It holds `_references.md` (the list of sources, PDFs and web
+   pages), `pdfs/` (the private library, which you create) and `notes/` (the wiki). `notes/_notation.md` is a single symbol table shared by
    notebooks and notes; keeping it is recommended.
 3. **Notes → notebooks link**: `kb.py known` works out what each notebook introduces from the
    notes' Sources sections. Write `Notebooks: introduced in 03_x; used in 05_y`. Without the

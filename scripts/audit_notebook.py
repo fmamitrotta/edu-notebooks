@@ -16,7 +16,7 @@ Catches the issues that can be detected without understanding the subject:
   R5  markdown cell too long (overload / tangent risk)
   R6  sentences too long for plain-English reading
   R7  code cell too long (step not small enough)
-  R8  notebook structure: title, learning goal, prerequisites, summary
+  R8  notebook structure: title, goal sentence and assumed knowledge in the introduction, summary
   R9  execution order broken (hidden-state risk) or notebook fails to run
   R10 figure without axis labels
 
@@ -92,13 +92,14 @@ INDEX_CHARS = set("ijklmn0123456789+-, {}^'")
 
 LEARNING_GOAL = re.compile(
     r"learning (goal|objective|outcome)s?|you will learn|you'll learn|"
-    r"by the end of this (notebook|lesson)|what you will be able to|goal of this (notebook|lesson)",
+    r"by the end of this (notebook|lesson)|what you will be able to|goal of this (notebook|lesson)|"
+    r"in this (notebook|lesson),? (you|we)(?:'ll| will| are going to)",
     re.I,
 )
 PREREQ = re.compile(
     r"prerequisite|you should (already )?(know|be familiar)|assumed knowledge|"
     r"before you start|what you need to know|we assume|builds on|previous notebook|"
-    r"earlier notebook|this notebook continues",
+    r"earlier notebook|this notebook continues|all you need|assumes?|\]\([^)]*\.ipynb",
     re.I,
 )
 SUMMARY = re.compile(r"summary|key (takeaway|idea|point)s?|what we (have )?learn|recap|wrap[- ]up|in a nutshell", re.I)
@@ -517,10 +518,10 @@ def audit(path: Path, opt) -> Report:
         rep.add("R8", WARNING, None, "(start)", "No level-1 title ('# ...') near the top of the notebook.")
     if not LEARNING_GOAL.search(head):
         rep.add("R8", ERROR, None, "(start)",
-                "No explicit learning goal near the top (e.g. 'By the end of this notebook you will be able to ...').")
+                "No goal sentence in the introduction (e.g. 'In this notebook, you will ...').")
     if not PREREQ.search(head):
         rep.add("R8", WARNING, None, "(start)",
-                "No prerequisites near the top: state what the reader is assumed to know already.")
+                "The introduction does not say what the reader is assumed to know: link the notebooks it builds on, or state the assumptions.")
     if not SUMMARY.search(tail):
         rep.add("R8", WARNING, None, "(end)", "No summary / key takeaways near the end.")
 
